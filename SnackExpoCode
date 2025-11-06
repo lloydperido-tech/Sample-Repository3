@@ -1,0 +1,86 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, Button, FlatList, StyleSheet } from 'react-native';
+
+export default function App() {
+  const [text, setText] = useState('');
+  const [items, setItems] = useState([]);
+
+  
+  const handleAddItem = () => {
+    if (text.trim().length === 0) return; // ignore empty input
+    setItems([...items, text]); // add text to the list
+    setText(''); // clear TextInput
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>My Favorite Clothing Brands</Text>
+
+      <Text style={styles.description}>
+        This is my simple React Native app where the user can add their favorite clothing brands to a list.
+      </Text>
+
+      {/* Input Field */}
+      <TextInput
+        style={styles.input}
+        placeholder="Enter Item"
+        value={text}
+        onChangeText={setText}
+      />
+
+      {/* Add Button */}
+      <Button title="Add" onPress={handleAddItem} color="#6a0dad" />
+
+      {/* Display List */}
+      <FlatList
+        style={styles.list}
+        data={items}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item, index }) => (
+          <Text style={styles.listItem}>{index + 1}. {item}</Text>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f3e8ff',
+    padding: 20,
+    justifyContent: 'flex-start',
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    color: '#4b0082',
+    marginVertical: 10,
+  },
+  description: {
+    fontSize: 14,
+    textAlign: 'center',
+    color: '#555',
+    marginBottom: 20,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#a66cff',
+    borderRadius: 8,
+    padding: 10,
+    backgroundColor: '#fff',
+    marginBottom: 10,
+  },
+  list: {
+    marginTop: 20,
+  },
+  listItem: {
+    backgroundColor: '#d8b4fe',
+    color: '#4b0082',
+    padding: 10,
+    marginVertical: 5,
+    borderRadius: 8,
+  },
+});
+
